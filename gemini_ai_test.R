@@ -30,7 +30,8 @@ if (!nzchar(gemini_key)) {
 # ------------------------------------------------------------
 # 2) 프롬프트 파일 읽기
 # ------------------------------------------------------------
-prompt_path <- "C:\\PMS_Core\\reports\\gemini_prompt.txt"
+pms_home    <- Sys.getenv("PMS_HOME", unset = if (.Platform$OS.type == "windows") "C:/PMS_Core" else path.expand("~/PMS_Core"))
+prompt_path <- file.path(pms_home, "reports", "gemini_prompt.txt")
 if (!file.exists(prompt_path)) stop("프롬프트 파일이 없습니다: ", prompt_path)
 
 prompt_text <- readLines(prompt_path, encoding = "UTF-8")

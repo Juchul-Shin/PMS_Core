@@ -121,7 +121,8 @@ if (!nzchar(gemini_key)) stop("환경변수 GEMINI_API_KEY가 비어 있습니�
 # ------------------------------------------------------------
 # 6) 프롬프트 파일 읽기
 # ------------------------------------------------------------
-prompt_path <- "C:\\PMS_Core\\reports\\gemini_prompt.txt"
+pms_home    <- Sys.getenv("PMS_HOME", unset = if (.Platform$OS.type == "windows") "C:/PMS_Core" else path.expand("~/PMS_Core"))
+prompt_path <- file.path(pms_home, "reports", "gemini_prompt.txt")
 if (!file.exists(prompt_path)) stop("프롬프트 파일이 없습니다: ", prompt_path)
 
 prompt_text <- readLines(prompt_path, encoding = "UTF-8")
@@ -209,7 +210,7 @@ tryCatch({
 now_kst  <- as.POSIXct(Sys.time(), tz = "Asia/Seoul")
 yyyymmdd <- format(now_kst, "%Y%m%d")
 
-pdf_path <- sprintf("C:\\PMS_Core\\reports\\Daily_Risk_%s.pdf", yyyymmdd)
+pdf_path <- file.path(pms_home, "reports", sprintf("Daily_Risk_%s.pdf", yyyymmdd))
 pdf_exists <- file.exists(pdf_path)
 
 # 정책: PDF 없으면 메일은 보내되 본문에 경고 표시 (원하시면 stop으로 바꿔도 됨)

@@ -30,7 +30,8 @@ if (!nzchar(openai_key)) stop("OPENAI_API_KEY 환경변수가 비어있습니다
 # ------------------------------------------------------------
 # 1) 프롬프트 파일 읽기
 # ------------------------------------------------------------
-prompt_path <- "C:\\PMS_Core\\reports\\gemini_prompt.txt"
+pms_home    <- Sys.getenv("PMS_HOME", unset = if (.Platform$OS.type == "windows") "C:/PMS_Core" else path.expand("~/PMS_Core"))
+prompt_path <- file.path(pms_home, "reports", "gemini_prompt.txt")
 if (!file.exists(prompt_path)) stop("프롬프트 파일이 존재하지 않습니다: ", prompt_path)
 
 user_prompt <- readLines(prompt_path, encoding = "UTF-8")
@@ -122,7 +123,7 @@ ai_comment <- call_openai_text(
 now_kst <- Sys.time()
 yyyymmdd <- format(now_kst, "%Y%m%d")
 
-pdf_path <- sprintf("C:\\PMS_Core\\reports\\Daily_Risk_%s.pdf", yyyymmdd)
+pdf_path <- file.path(pms_home, "reports", sprintf("Daily_Risk_%s.pdf", yyyymmdd))
 if (!file.exists(pdf_path)) stop("첨부할 PDF 파일이 없습니다: ", pdf_path)
 
 # ------------------------------------------------------------

@@ -66,7 +66,7 @@ if (as.POSIXlt(today)$wday == 0) {  # 일요일
 # =========================================================
 # 개인별 세팅 변수
 # =========================================================
-wd        <- "c:\\PMS_Core"  # 작업 디렉토리
+wd        <- Sys.getenv("PMS_HOME", unset = if (.Platform$OS.type == "windows") "C:/PMS_Core" else path.expand("~/PMS_Core"))  # 작업 디렉토리
 fund_name <- "JS Fund"       # 펀드 이름(멋지게 지어보자)
 
 weights <- c(
@@ -104,7 +104,12 @@ last_mc_date <- as.Date(NA)
 week_kor <- c("일", "월", "화", "수", "목", "금", "토")
 min_days_for_risk <- 100
 
-font_add(family = "malgun", regular = "C:\\Windows\\Fonts\\malgun.ttf")
+if (.Platform$OS.type == "windows") {
+  font_add(family = "malgun", regular = "C:\\Windows\\Fonts\\malgun.ttf")
+} else {
+  # macOS / Linux: 구글 폰트에서 한국어 폰트(나눔고딕) 로드
+  font_add_google("Nanum Gothic", "malgun")
+}
 showtext_auto()
 
 # =========================================================
